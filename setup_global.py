@@ -36,6 +36,10 @@ GLOBAL_HOOK = """\
 # doc-assistant global pre-push hook
 # Managed by: {doc_assistant_dir}/setup_global.py
 
+# Guard against recursive hook calls (triggered by the auto-commit below)
+[ -n "$DOC_ASSISTANT_RUNNING" ] && exit 0
+export DOC_ASSISTANT_RUNNING=1
+
 PROJECT_DIR=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 DOC_ASSISTANT_DIR="{doc_assistant_dir}"
 PROJECTS_ROOT="{projects_root}"
@@ -58,11 +62,24 @@ echo "[doc-assistant] Push detected -- generating docs, guides, changelog, and H
 echo "[doc-assistant] Log: $LOG_FILE"
 echo ""
 
+# Determine current remote and branch for the auto-push
+REMOTE=$(git remote | head -1)
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
 (
     python "$DOC_ASSISTANT_DIR/main.py" docs      "$PROJECT_DIR" && \\
     python "$DOC_ASSISTANT_DIR/main.py" guide     "$PROJECT_DIR" && \\
     python "$DOC_ASSISTANT_DIR/main.py" changelog "$PROJECT_DIR" && \\
-    python "$DOC_ASSISTANT_DIR/build_docs.py"     "$PROJECT_DIR"
+    python "$DOC_ASSISTANT_DIR/build_docs.py"     "$PROJECT_DIR" && \\
+    cd "$PROJECT_DIR" && \\
+    git add docs/ site/ CHANGELOG.md mkdocs.yml 2>/dev/null ; \\
+    if ! git diff --staged --quiet 2>/dev/null; then
+        git commit --no-verify -m "docs: auto-update $(date +%Y-%m-%d)" >> "$LOG_FILE" 2>&1 && \\
+        git push "$REMOTE" "$BRANCH" --no-verify >> "$LOG_FILE" 2>&1 && \\
+        echo "[doc-assistant] Docs committed and pushed to $REMOTE/$BRANCH" >> "$LOG_FILE"
+    else
+        echo "[doc-assistant] No doc changes to commit." >> "$LOG_FILE"
+    fi
 ) >> "$LOG_FILE" 2>&1 &
 
 echo "[doc-assistant] All tasks started in background (PID $!)"
@@ -78,6 +95,9 @@ TEMPLATE_HOOK = """\
 # doc-assistant template hook (installed via init.templateDir)
 # For repos created with `git init` -- global hook via core.hooksPath is the primary mechanism.
 
+[ -n "$DOC_ASSISTANT_RUNNING" ] && exit 0
+export DOC_ASSISTANT_RUNNING=1
+
 PROJECT_DIR=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 DOC_ASSISTANT_DIR="{doc_assistant_dir}"
 LOG_FILE="$PROJECT_DIR/.doc-assistant.log"
@@ -89,11 +109,23 @@ echo "[doc-assistant] Push detected -- generating docs, guides, changelog, and H
 echo "[doc-assistant] Log: $LOG_FILE"
 echo ""
 
+REMOTE=$(git remote | head -1)
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
 (
     python "$DOC_ASSISTANT_DIR/main.py" docs      "$PROJECT_DIR" && \\
     python "$DOC_ASSISTANT_DIR/main.py" guide     "$PROJECT_DIR" && \\
     python "$DOC_ASSISTANT_DIR/main.py" changelog "$PROJECT_DIR" && \\
-    python "$DOC_ASSISTANT_DIR/build_docs.py"     "$PROJECT_DIR"
+    python "$DOC_ASSISTANT_DIR/build_docs.py"     "$PROJECT_DIR" && \\
+    cd "$PROJECT_DIR" && \\
+    git add docs/ site/ CHANGELOG.md mkdocs.yml 2>/dev/null ; \\
+    if ! git diff --staged --quiet 2>/dev/null; then
+        git commit --no-verify -m "docs: auto-update $(date +%Y-%m-%d)" >> "$LOG_FILE" 2>&1 && \\
+        git push "$REMOTE" "$BRANCH" --no-verify >> "$LOG_FILE" 2>&1 && \\
+        echo "[doc-assistant] Docs committed and pushed to $REMOTE/$BRANCH" >> "$LOG_FILE"
+    else
+        echo "[doc-assistant] No doc changes to commit." >> "$LOG_FILE"
+    fi
 ) >> "$LOG_FILE" 2>&1 &
 
 echo "[doc-assistant] All tasks started in background (PID $!)"

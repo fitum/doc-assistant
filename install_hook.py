@@ -12,21 +12,37 @@ HOOK_TEMPLATE = """\
 # Installed by: {doc_assistant_dir}/install_hook.py
 # To uninstall: python install_hook.py <project> --uninstall
 
+# Guard against recursive hook calls from the auto-commit below
+[ -n "$DOC_ASSISTANT_RUNNING" ] && exit 0
+export DOC_ASSISTANT_RUNNING=1
+
 PROJECT_DIR=$(git rev-parse --show-toplevel)
 DOC_ASSISTANT_DIR="{doc_assistant_dir}"
 LOG_FILE="$PROJECT_DIR/.doc-assistant.log"
+REMOTE=$(git remote | head -1)
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 echo ""
 echo "[doc-assistant] Push detected — generating docs, guides, changelog, and HTML..."
 echo "[doc-assistant] Log: $LOG_FILE"
 echo ""
 
-# Run all tasks sequentially in the background so the push is not blocked
+# Run all tasks in the background so the push is not blocked.
+# After generation, auto-commit and push the HTML output.
 (
     python "$DOC_ASSISTANT_DIR/main.py" docs      "$PROJECT_DIR" && \\
     python "$DOC_ASSISTANT_DIR/main.py" guide     "$PROJECT_DIR" && \\
     python "$DOC_ASSISTANT_DIR/main.py" changelog "$PROJECT_DIR" && \\
-    python "$DOC_ASSISTANT_DIR/build_docs.py"     "$PROJECT_DIR"
+    python "$DOC_ASSISTANT_DIR/build_docs.py"     "$PROJECT_DIR" && \\
+    cd "$PROJECT_DIR" && \\
+    git add docs/ site/ CHANGELOG.md mkdocs.yml 2>/dev/null ; \\
+    if ! git diff --staged --quiet 2>/dev/null; then
+        git commit --no-verify -m "docs: auto-update $(date +%Y-%m-%d)" >> "$LOG_FILE" 2>&1 && \\
+        git push "$REMOTE" "$BRANCH" --no-verify >> "$LOG_FILE" 2>&1 && \\
+        echo "[doc-assistant] Docs committed and pushed to $REMOTE/$BRANCH" >> "$LOG_FILE"
+    else
+        echo "[doc-assistant] No doc changes to commit." >> "$LOG_FILE"
+    fi
 ) >> "$LOG_FILE" 2>&1 &
 
 echo "[doc-assistant] All tasks started in background (PID $!)"
@@ -49,6 +65,7 @@ def to_bash_path(p: Path) -> str:
 
 
 def main() -> None:
+    """Install or remove the doc-assistant pre-push hook for a git project."""
     parser = argparse.ArgumentParser(
         description="Install the doc-assistant pre-push hook into a git project",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -100,7 +117,7 @@ examples:
     hook_path.chmod(hook_path.stat().st_mode | 0o111)
 
     print(f"Hook installed:  {hook_path}")
-    print(f"Tasks on push:   docs -> guides -> changelog -> HTML build")
+    print("Tasks on push:   docs -> guides -> changelog -> HTML build")
     print(f"Project:         {project}")
     print(f"Logs written to: {project / '.doc-assistant.log'}")
     print()

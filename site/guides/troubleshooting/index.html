@@ -1,0 +1,1721 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../usage/">
+      
+      
+        <link rel="next" href="../../doc-assistant/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Troubleshooting - doc-assistant</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#troubleshooting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="doc-assistant" class="md-header__button md-logo" aria-label="doc-assistant" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            doc-assistant
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../configuration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../getting-started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../doc-assistant/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Documentation System
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="doc-assistant" class="md-nav__button md-logo" aria-label="doc-assistant" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    doc-assistant
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api-key-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API key errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API key errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authenticationerror-or-anthropic_api_key-not-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AuthenticationError or ANTHROPIC_API_KEY not set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-python-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing Python packages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Missing Python packages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modulenotfounderror-no-module-named-claude_agent_sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModuleNotFoundError: No module named 'claude_agent_sdk'
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mainpy-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main.py errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="main.py errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-project-path-does-not-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: project path does not exist: ...
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-prompt-file-not-found-promptsdocsmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: prompt file not found: prompts/docs.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-stops-early" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent stops early
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent stops early">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#done-stop-reason-max_turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Done. Stop reason: max_turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mkdocs-build-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mkdocs build failures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="mkdocs build failures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build_docs-mkdocs-build-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [build_docs] mkdocs build failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#config-file-mkdocsyml-does-not-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config file 'mkdocs.yml' does not exist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-hook-not-firing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git hook not firing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Git hook not firing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#push-completes-silently-no-doc-assistant-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Push completes silently — no [doc-assistant] messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background-tasks-fail-silently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background tasks fail silently
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Background tasks fail silently">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-push-message-appears-but-no-documentation-is-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The push message appears but no documentation is generated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pointing-the-hook-to-a-virtual-environments-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointing the hook to a virtual environment's Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#windows-specific-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows-specific issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Windows-specific issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unicodeencodeerror-in-the-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnicodeEncodeError in the terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paths-with-spaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paths with spaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-command-not-found-in-git-bash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        python: command not found in Git Bash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scan_and_installpy-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scan_and_install.py issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scan_and_install.py issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scan-root-not-found-cusersyouprojects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scan root not found: C:/Users/you/Projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-is-not-a-git-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: '...' is not a git repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-commit-push-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-commit push failures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auto-commit push failures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#doc-assistant-docs-committed-and-pushed-never-appears-in-the-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [doc-assistant] Docs committed and pushed never appears in the log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#still-stuck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still stuck?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api-key-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API key errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API key errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authenticationerror-or-anthropic_api_key-not-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AuthenticationError or ANTHROPIC_API_KEY not set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-python-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing Python packages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Missing Python packages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modulenotfounderror-no-module-named-claude_agent_sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModuleNotFoundError: No module named 'claude_agent_sdk'
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mainpy-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main.py errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="main.py errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-project-path-does-not-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: project path does not exist: ...
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-prompt-file-not-found-promptsdocsmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: prompt file not found: prompts/docs.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-stops-early" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent stops early
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent stops early">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#done-stop-reason-max_turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Done. Stop reason: max_turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mkdocs-build-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mkdocs build failures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="mkdocs build failures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build_docs-mkdocs-build-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [build_docs] mkdocs build failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#config-file-mkdocsyml-does-not-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config file 'mkdocs.yml' does not exist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-hook-not-firing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git hook not firing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Git hook not firing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#push-completes-silently-no-doc-assistant-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Push completes silently — no [doc-assistant] messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background-tasks-fail-silently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background tasks fail silently
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Background tasks fail silently">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-push-message-appears-but-no-documentation-is-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The push message appears but no documentation is generated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pointing-the-hook-to-a-virtual-environments-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointing the hook to a virtual environment's Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#windows-specific-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows-specific issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Windows-specific issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unicodeencodeerror-in-the-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnicodeEncodeError in the terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paths-with-spaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paths with spaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-command-not-found-in-git-bash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        python: command not found in Git Bash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scan_and_installpy-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scan_and_install.py issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scan_and_install.py issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scan-root-not-found-cusersyouprojects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scan root not found: C:/Users/you/Projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-is-not-a-git-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error: '...' is not a git repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-commit-push-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-commit push failures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auto-commit push failures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#doc-assistant-docs-committed-and-pushed-never-appears-in-the-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [doc-assistant] Docs committed and pushed never appears in the log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#still-stuck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still stuck?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
+<p>This page lists the most common errors encountered when running doc-assistant, along with their causes and fixes.</p>
+<hr />
+<h2 id="api-key-errors">API key errors<a class="headerlink" href="#api-key-errors" title="Permanent link">&para;</a></h2>
+<h3 id="authenticationerror-or-anthropic_api_key-not-set"><code>AuthenticationError</code> or <code>ANTHROPIC_API_KEY not set</code><a class="headerlink" href="#authenticationerror-or-anthropic_api_key-not-set" title="Permanent link">&para;</a></h3>
+<p><strong>Symptom:</strong> The run fails immediately with an authentication error or a message about a missing API key.</p>
+<p><strong>Cause:</strong> The <code>ANTHROPIC_API_KEY</code> environment variable is not set in the current shell session.</p>
+<p><strong>Fix:</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows PowerShell</label><label for="__tabbed_1_3">Windows CMD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">&quot;sk-ant-api03-...&quot;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">$Env:ANTHROPIC_API_KEY</span> <span class="p">=</span> <span class="s2">&quot;sk-ant-api03-...&quot;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>set ANTHROPIC_API_KEY=sk-ant-api03-...
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Verify the variable is visible to the process:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$ANTHROPIC_API_KEY</span><span class="w">          </span><span class="c1"># Linux / macOS / Git Bash</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$Env</span>:ANTHROPIC_API_KEY<span class="w">      </span><span class="c1"># PowerShell</span>
+</code></pre></div>
+<p>To make it permanent, add the <code>export</code> line to <code>~/.bashrc</code> (Linux/macOS) or your PowerShell <code>$PROFILE</code>.</p>
+<hr />
+<h2 id="missing-python-packages">Missing Python packages<a class="headerlink" href="#missing-python-packages" title="Permanent link">&para;</a></h2>
+<h3 id="modulenotfounderror-no-module-named-claude_agent_sdk"><code>ModuleNotFoundError: No module named 'claude_agent_sdk'</code><a class="headerlink" href="#modulenotfounderror-no-module-named-claude_agent_sdk" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> The Python dependencies were not installed, or the wrong Python / virtual environment is active.</p>
+<p><strong>Fix:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+<p>If you use a virtual environment, activate it first:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">        </span><span class="c1"># Linux / macOS / Git Bash</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>.venv<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1<span class="w">       </span><span class="c1"># PowerShell</span>
+</code></pre></div>
+<p>Then confirm the packages are present:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>show<span class="w"> </span>claude-agent-sdk<span class="w"> </span>anyio<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material<span class="w"> </span>pymdown-extensions
+</code></pre></div>
+<hr />
+<h2 id="mainpy-errors"><code>main.py</code> errors<a class="headerlink" href="#mainpy-errors" title="Permanent link">&para;</a></h2>
+<h3 id="error-project-path-does-not-exist"><code>Error: project path does not exist: ...</code><a class="headerlink" href="#error-project-path-does-not-exist" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> The path you passed as the second argument does not exist or was mistyped.</p>
+<p><strong>Fix:</strong> Use an absolute path, or <code>cd</code> into the target directory and use <code>.</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w"> </span>.
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w"> </span>/absolute/path/to/project
+</code></pre></div>
+<h3 id="error-prompt-file-not-found-promptsdocsmd"><code>Error: prompt file not found: prompts/docs.md</code><a class="headerlink" href="#error-prompt-file-not-found-promptsdocsmd" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> <code>main.py</code> is being run from a directory other than the doc-assistant project root, so it cannot find the <code>prompts/</code> folder.</p>
+<p><strong>Fix:</strong> Always run <code>main.py</code> from the doc-assistant project root, or use the full path:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>/path/to/doc-assistant
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w"> </span>/path/to/target-project
+</code></pre></div>
+<hr />
+<h2 id="agent-stops-early">Agent stops early<a class="headerlink" href="#agent-stops-early" title="Permanent link">&para;</a></h2>
+<h3 id="done-stop-reason-max_turns"><code>Done. Stop reason: max_turns</code><a class="headerlink" href="#done-stop-reason-max_turns" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> The agent used all 60 allowed turns before finishing. This happens with very large projects.</p>
+<p><strong>Fix:</strong> Raise <code>max_turns</code> in <code>main.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ClaudeAgentOptions</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">cwd</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">project</span><span class="p">),</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">allowed_tools</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;tools&quot;</span><span class="p">],</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">permission_mode</span><span class="o">=</span><span class="s2">&quot;acceptEdits&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">system_prompt</span><span class="o">=</span><span class="n">system_prompt</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">max_turns</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>   <span class="c1"># ← increase as needed</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
+</code></pre></div>
+<p>Alternatively, break the project into scoped custom requests:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w"> </span>/path/to/project<span class="w"> </span><span class="s2">&quot;Document only the src/api/ module&quot;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w"> </span>/path/to/project<span class="w"> </span><span class="s2">&quot;Document only the src/auth/ module&quot;</span>
+</code></pre></div>
+<hr />
+<h2 id="mkdocs-build-failures"><code>mkdocs build</code> failures<a class="headerlink" href="#mkdocs-build-failures" title="Permanent link">&para;</a></h2>
+<h3 id="build_docs-mkdocs-build-failed"><code>[build_docs] mkdocs build failed</code><a class="headerlink" href="#build_docs-mkdocs-build-failed" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> MkDocs is not installed, or a Markdown file references a <code>nav:</code> entry that does not exist.</p>
+<p><strong>Fix — missing MkDocs:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pip<span class="w"> </span>install<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material<span class="w"> </span>pymdown-extensions
+</code></pre></div>
+<p><strong>Fix — broken nav entry:</strong></p>
+<p>Open <code>mkdocs.yml</code> and check that every file listed under <code>nav:</code> actually exists in <code>docs/</code>. Remove or correct any entries pointing to missing files.</p>
+<h3 id="config-file-mkdocsyml-does-not-exist"><code>Config file 'mkdocs.yml' does not exist</code><a class="headerlink" href="#config-file-mkdocsyml-does-not-exist" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> <code>mkdocs serve</code> or a raw <code>mkdocs build</code> was run from a directory that has no <code>mkdocs.yml</code>.</p>
+<p><strong>Fix:</strong> Either run <code>build_docs.py</code> first (it creates <code>mkdocs.yml</code> automatically), or <code>cd</code> to the project root before running MkDocs commands.</p>
+<hr />
+<h2 id="git-hook-not-firing">Git hook not firing<a class="headerlink" href="#git-hook-not-firing" title="Permanent link">&para;</a></h2>
+<h3 id="push-completes-silently-no-doc-assistant-messages">Push completes silently — no <code>[doc-assistant]</code> messages<a class="headerlink" href="#push-completes-silently-no-doc-assistant-messages" title="Permanent link">&para;</a></h3>
+<p><strong>Cause 1:</strong> The hook is not installed.</p>
+<p><strong>Check:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cat<span class="w"> </span>/path/to/project/.git/hooks/pre-push
+</code></pre></div></p>
+<p>If the file is missing or does not contain <code># doc-assistant pre-push hook</code>, install it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project
+</code></pre></div>
+<p><strong>Cause 2 (global hook):</strong> <code>core.hooksPath</code> points to a different directory than where the hook was written.</p>
+<p><strong>Check:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.hooksPath
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ls<span class="w"> </span>~/.git-hooks/
+</code></pre></div></p>
+<p><strong>Fix:</strong> Re-run <code>setup_global.py</code> to regenerate the hook in the correct location.</p>
+<p><strong>Cause 3:</strong> The repository is outside <code>~/Projects</code>. The global hook skips repos that are not under the Projects root. Use <code>install_hook.py</code> for per-repo installation instead.</p>
+<hr />
+<h2 id="background-tasks-fail-silently">Background tasks fail silently<a class="headerlink" href="#background-tasks-fail-silently" title="Permanent link">&para;</a></h2>
+<h3 id="the-push-message-appears-but-no-documentation-is-generated">The push message appears but no documentation is generated<a class="headerlink" href="#the-push-message-appears-but-no-documentation-is-generated" title="Permanent link">&para;</a></h3>
+<p><strong>Check the log file:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>tail<span class="w"> </span>-100<span class="w"> </span>/path/to/project/.doc-assistant.log
+</code></pre></div>
+<p>Common causes found in the log:</p>
+<table>
+<thead>
+<tr>
+<th>Log message</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANTHROPIC_API_KEY not set</code></td>
+<td>Set the env var in your shell profile so it is available to background processes</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>The background process uses a different Python; specify the full path to your venv's <code>python</code> in the hook script</td>
+</tr>
+<tr>
+<td><code>python: command not found</code></td>
+<td>Use <code>python3</code> instead, or add Python to <code>PATH</code> permanently</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pointing-the-hook-to-a-virtual-environments-python">Pointing the hook to a virtual environment's Python<a class="headerlink" href="#pointing-the-hook-to-a-virtual-environments-python" title="Permanent link">&para;</a></h3>
+<p>Edit the installed hook at <code>/path/to/project/.git/hooks/pre-push</code> and replace <code>python</code> with the full path to your venv Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Before</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>python<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DOC_ASSISTANT_DIR</span><span class="s2">/main.py&quot;</span><span class="w"> </span>docs<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PROJECT_DIR</span><span class="s2">&quot;</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># After</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>/c/Users/you/Projects/doc-assistant/.venv/Scripts/python<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DOC_ASSISTANT_DIR</span><span class="s2">/main.py&quot;</span><span class="w"> </span>docs<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PROJECT_DIR</span><span class="s2">&quot;</span>
+</code></pre></div>
+<hr />
+<h2 id="windows-specific-issues">Windows-specific issues<a class="headerlink" href="#windows-specific-issues" title="Permanent link">&para;</a></h2>
+<h3 id="unicodeencodeerror-in-the-terminal"><code>UnicodeEncodeError</code> in the terminal<a class="headerlink" href="#unicodeencodeerror-in-the-terminal" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> Windows CMD and older PowerShell sessions default to a code page that cannot display UTF-8 characters.</p>
+<p><strong>Fix:</strong> <code>main.py</code> automatically rewraps stdout and stderr in UTF-8 mode on Windows. If you still see errors, run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="no">[Console]</span><span class="p">::</span><span class="n">OutputEncoding</span> <span class="p">=</span> <span class="no">[System.Text.Encoding]</span><span class="p">::</span><span class="n">UTF8</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">chcp</span> <span class="n">65001</span>
+</code></pre></div>
+<h3 id="paths-with-spaces">Paths with spaces<a class="headerlink" href="#paths-with-spaces" title="Permanent link">&para;</a></h3>
+<p>If your project path contains spaces, always quote it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w"> </span><span class="s2">&quot;C:/Users/you/My Projects/MyApp&quot;</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span><span class="s2">&quot;C:/Users/you/My Projects/MyApp&quot;</span>
+</code></pre></div>
+<h3 id="python-command-not-found-in-git-bash"><code>python: command not found</code> in Git Bash<a class="headerlink" href="#python-command-not-found-in-git-bash" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> Git Bash on Windows may not have <code>python</code> on <code>PATH</code>.</p>
+<p><strong>Fix:</strong> Use <code>python3</code>, or open a Git Bash session with your venv activated:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nb">source</span><span class="w"> </span>/c/Users/you/Projects/doc-assistant/.venv/Scripts/activate
+</code></pre></div>
+<hr />
+<h2 id="scan_and_installpy-issues"><code>scan_and_install.py</code> issues<a class="headerlink" href="#scan_and_installpy-issues" title="Permanent link">&para;</a></h2>
+<h3 id="scan-root-not-found-cusersyouprojects"><code>Scan root not found: C:/Users/you/Projects</code><a class="headerlink" href="#scan-root-not-found-cusersyouprojects" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> The <code>~/Projects</code> directory does not exist (common on non-Windows systems or fresh Windows installs).</p>
+<p><strong>Fix:</strong> Create the directory or pass a custom root:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Projects
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>python<span class="w"> </span>scan_and_install.py
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># — or —</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>python<span class="w"> </span>scan_and_install.py<span class="w"> </span>--root<span class="w"> </span>/path/to/your/repos
+</code></pre></div>
+<h3 id="error-is-not-a-git-repository"><code>Error: '...' is not a git repository</code><a class="headerlink" href="#error-is-not-a-git-repository" title="Permanent link">&para;</a></h3>
+<p><strong>Cause:</strong> <code>install_hook.py</code> was run against a directory that has no <code>.git/</code> folder.</p>
+<p><strong>Fix:</strong> Ensure the path is a git repository root:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ls<span class="w"> </span>/path/to/project/.git<span class="w">    </span><span class="c1"># must exist</span>
+</code></pre></div>
+<hr />
+<h2 id="auto-commit-push-failures">Auto-commit push failures<a class="headerlink" href="#auto-commit-push-failures" title="Permanent link">&para;</a></h2>
+<h3 id="doc-assistant-docs-committed-and-pushed-never-appears-in-the-log"><code>[doc-assistant] Docs committed and pushed</code> never appears in the log<a class="headerlink" href="#doc-assistant-docs-committed-and-pushed-never-appears-in-the-log" title="Permanent link">&para;</a></h3>
+<p><strong>Cause 1:</strong> The auto-push was rejected by a branch protection rule (common on <code>main</code> / <code>master</code> in GitHub/GitLab with PR-required policies).</p>
+<p><strong>Fix:</strong> Edit the installed hook at <code>.git/hooks/pre-push</code> and remove the auto-push lines (keep the <code>git add</code> and <code>git commit</code> lines if you still want auto-commits):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Remove or comment out this line:</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>git<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REMOTE</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BRANCH</span><span class="s2">&quot;</span><span class="w"> </span>--no-verify<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LOG_FILE</span><span class="s2">&quot;</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</code></pre></div>
+<p><strong>Cause 2:</strong> There were no doc changes, so git skipped the commit.</p>
+<p><strong>Check:</strong> Look for <code>[doc-assistant] No doc changes to commit.</code> in the log — this is normal behaviour, not an error.</p>
+<p><strong>Cause 3:</strong> The auto-push triggered the hook again infinitely (shouldn't happen, but possible if <code>DOC_ASSISTANT_RUNNING</code> was not exported).</p>
+<p><strong>Fix:</strong> Re-install the hook to get the latest template which includes the guard:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project<span class="w"> </span>--uninstall
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project
+</code></pre></div>
+<hr />
+<h2 id="still-stuck">Still stuck?<a class="headerlink" href="#still-stuck" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Check <code>.doc-assistant.log</code> — it captures the full output of every background run.</li>
+<li>Run the failing command manually (not via hook) so you see output directly in your terminal.</li>
+<li>Confirm <code>ANTHROPIC_API_KEY</code> is set in the same shell you're running from.</li>
+<li>Check the <a href="../../api/">API Reference</a> for the exact function signatures and option defaults.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

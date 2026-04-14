@@ -7,9 +7,8 @@ venv/
 env/
 *.egg-info/
 
-# doc-assistant log and built site
+# doc-assistant log (site/ is tracked — HTML docs committed to repo)
 .doc-assistant.log
-site/
 
 # Environment
 .env
