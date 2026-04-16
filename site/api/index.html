@@ -581,6 +581,50 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#default_mkdocs_yml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_MKDOCS_YML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extra_css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EXTRA_CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screenshots_readme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCREENSHOTS_README
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doc_assistant_page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOC_ASSISTANT_PAGE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ensure_mkdocs_config" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -773,6 +817,39 @@
   
     <nav class="md-nav" aria-label="setup_global.py">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#global_hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLOBAL_HOOK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template_hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TEMPLATE_HOOK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup_vbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        STARTUP_VBS
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#to_bash_path-setup_global" class="md-nav__link">
@@ -1166,6 +1243,50 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#default_mkdocs_yml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_MKDOCS_YML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extra_css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EXTRA_CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screenshots_readme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCREENSHOTS_README
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doc_assistant_page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOC_ASSISTANT_PAGE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ensure_mkdocs_config" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1360,6 +1481,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#global_hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLOBAL_HOOK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template_hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TEMPLATE_HOOK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup_vbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        STARTUP_VBS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#to_bash_path-setup_global" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1481,7 +1635,7 @@
 
 
 <h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
-<p>This page documents every public function and module in doc-assistant.</p>
+<p>This page documents every public function, constant, and module in doc-assistant.</p>
 <hr />
 <h2 id="mainpy"><code>main.py</code><a class="headerlink" href="#mainpy" title="Permanent link">&para;</a></h2>
 <p>The CLI entrypoint and agent orchestrator.</p>
@@ -1597,11 +1751,40 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>main.py<span class="w"> </span>guide<span class="w"> </span>/my/project<span class="w"> </span><span class="s2">&quot;Write a Docker deployment guide&quot;</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>python<span class="w"> </span>main.py<span class="w"> </span>changelog<span class="w"> </span>/my/project
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Windows UTF-8 output</p>
+<p><code>main.py</code> automatically rewraps <code>sys.stdout</code> and <code>sys.stderr</code> in UTF-8 mode at import time on Windows systems whose terminal encoding is not already UTF-8. This prevents <code>UnicodeEncodeError</code> when the agent emits non-ASCII characters.</p>
+</div>
 <hr />
 <h2 id="build_docspy"><code>build_docs.py</code><a class="headerlink" href="#build_docspy" title="Permanent link">&para;</a></h2>
 <p>Prepares the MkDocs environment and builds the HTML site.</p>
+<h3 id="default_mkdocs_yml"><code>DEFAULT_MKDOCS_YML</code><a class="headerlink" href="#default_mkdocs_yml" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">DEFAULT_MKDOCS_YML</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>A format-string template for <code>mkdocs.yml</code>. Contains one placeholder: <code>{name}</code>, filled with the project directory name. Written by <code>ensure_mkdocs_config()</code> when no <code>mkdocs.yml</code> exists. Includes the Material theme with dark/light mode toggle, Mermaid support, and code copy buttons.</p>
+<hr />
+<h3 id="extra_css"><code>EXTRA_CSS</code><a class="headerlink" href="#extra_css" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">EXTRA_CSS</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>CSS string written to <code>docs/assets/extra.css</code> when that file does not exist. Provides:</p>
+<ul>
+<li>Screenshot border and drop-shadow styles (<code>.md-content img</code>)</li>
+<li>Screenshot placeholder dashed-box styles (<code>.screenshot-placeholder</code>)</li>
+<li>Tighter padding for API reference tables (<code>.md-typeset table</code>)</li>
+</ul>
+<hr />
+<h3 id="screenshots_readme"><code>SCREENSHOTS_README</code><a class="headerlink" href="#screenshots_readme" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">SCREENSHOTS_README</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>Markdown string written to <code>docs/assets/screenshots/README.md</code> explaining naming conventions (e.g. <code>home.png</code>, <code>login.png</code>) and recommended image format (PNG or WebP, ≥ 1280 × 720 px).</p>
+<hr />
+<h3 id="doc_assistant_page"><code>DOC_ASSISTANT_PAGE</code><a class="headerlink" href="#doc_assistant_page" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">DOC_ASSISTANT_PAGE</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>Markdown string for <code>docs/doc-assistant.md</code> — a managed page that explains how the documentation system works, how to run tasks manually, and how to add screenshots. Always overwritten by <code>ensure_doc_assistant_page()</code>.</p>
+<hr />
 <h3 id="ensure_mkdocs_config"><code>ensure_mkdocs_config</code><a class="headerlink" href="#ensure_mkdocs_config" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ensure_mkdocs_config</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ensure_mkdocs_config</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Creates <code>mkdocs.yml</code> in the project root if it does not already exist. Uses the Material theme template with full navigation, dark/light mode toggle, Mermaid support, and code copy buttons.</p>
 <p><strong>Parameters</strong></p>
@@ -1623,7 +1806,7 @@
 </table>
 <hr />
 <h3 id="ensure_assets"><code>ensure_assets</code><a class="headerlink" href="#ensure_assets" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ensure_assets</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ensure_assets</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Ensures the <code>docs/assets/</code> tree exists:</p>
 <ul>
@@ -1650,7 +1833,7 @@
 </table>
 <hr />
 <h3 id="ensure_doc_assistant_page"><code>ensure_doc_assistant_page</code><a class="headerlink" href="#ensure_doc_assistant_page" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ensure_doc_assistant_page</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ensure_doc_assistant_page</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Writes <code>docs/doc-assistant.md</code> — a managed page explaining the documentation system, manual run commands, and screenshot conventions. Always overwrites this file (it is fully managed by <code>build_docs.py</code>). Also appends a nav entry to <code>mkdocs.yml</code> if the page is not already listed.</p>
 <p><strong>Parameters</strong></p>
@@ -1672,7 +1855,7 @@
 </table>
 <hr />
 <h3 id="build"><code>build</code><a class="headerlink" href="#build" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Orchestrates the full build sequence:</p>
 <ol>
@@ -1701,16 +1884,16 @@
 <p><strong>Raises</strong> Calls <code>sys.exit(1)</code> if <code>mkdocs build</code> returns a non-zero exit code.</p>
 <hr />
 <h3 id="main-build_docs"><code>main</code> <em>(build_docs)</em><a class="headerlink" href="#main-build_docs" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>CLI entrypoint. Accepts a single positional <code>project</code> argument and calls <code>build(Path(project).resolve())</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python<span class="w"> </span>build_docs.py<span class="w"> </span>/path/to/project
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>python<span class="w"> </span>build_docs.py<span class="w"> </span>/path/to/project
 </code></pre></div>
 <hr />
 <h2 id="install_hookpy"><code>install_hook.py</code><a class="headerlink" href="#install_hookpy" title="Permanent link">&para;</a></h2>
 <p>Installs or removes the doc-assistant <code>pre-push</code> hook in a specific git repository.</p>
 <h3 id="hook_template"><code>HOOK_TEMPLATE</code><a class="headerlink" href="#hook_template" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">HOOK_TEMPLATE</span><span class="p">:</span> <span class="nb">str</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">HOOK_TEMPLATE</span><span class="p">:</span> <span class="nb">str</span>
 </code></pre></div>
 <p>A Bash script template (format string) written verbatim into <code>.git/hooks/pre-push</code>. It performs the following steps in a detached background subshell so the push is never blocked:</p>
 <ol>
@@ -1724,7 +1907,7 @@
 <p>The template contains one placeholder: <code>{doc_assistant_dir}</code>, which is substituted with the POSIX path to the doc-assistant installation directory.</p>
 <hr />
 <h3 id="to_bash_path"><code>to_bash_path</code><a class="headerlink" href="#to_bash_path" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_bash_path</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_bash_path</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
 </code></pre></div>
 <p>Converts a Windows absolute path to a Git Bash–compatible POSIX path.</p>
 <p><strong>Parameters</strong></p>
@@ -1746,13 +1929,13 @@
 </table>
 <p><strong>Returns</strong> <code>str</code> — e.g. <code>C:\Users\matju\Projects</code> → <code>/c/Users/matju/Projects</code>.</p>
 <p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">to_bash_path</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;C:/Users/matju/Projects/doc-assistant&quot;</span><span class="p">))</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># &quot;/c/Users/matju/Projects/doc-assistant&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">to_bash_path</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;C:/Users/matju/Projects/doc-assistant&quot;</span><span class="p">))</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># &quot;/c/Users/matju/Projects/doc-assistant&quot;</span>
 </code></pre></div>
 <hr />
 <h3 id="main-install_hook"><code>main</code> <em>(install_hook)</em><a class="headerlink" href="#main-install_hook" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>CLI entrypoint. Parses <code>project</code> (positional) and <code>--uninstall</code> (flag) from <code>sys.argv</code>.</p>
 <ul>
@@ -1760,17 +1943,21 @@
 <li><strong>Uninstall</strong>: removes <code>&lt;project&gt;/.git/hooks/pre-push</code> if it exists.</li>
 </ul>
 <p>On install, the hook will run all three doc tasks, build the HTML site, then auto-commit and auto-push the generated files in a detached background subshell. All output is written to <code>.doc-assistant.log</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Install</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Uninstall</span>
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project<span class="w"> </span>--uninstall
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Install</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># Uninstall</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>python<span class="w"> </span>install_hook.py<span class="w"> </span>/path/to/project<span class="w"> </span>--uninstall
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">No <code>--tasks</code> flag</p>
+<p>The hook always runs all three tasks (<code>docs</code>, <code>guide</code>, <code>changelog</code>) and then <code>build_docs.py</code>. There is no CLI flag to select individual tasks — edit the installed hook script directly if you need to skip a task.</p>
+</div>
 <hr />
 <h2 id="scan_and_installpy"><code>scan_and_install.py</code><a class="headerlink" href="#scan_and_installpy" title="Permanent link">&para;</a></h2>
 <p>Batch hook installer and optional doc bootstrapper.</p>
 <h3 id="find_git_repos"><code>find_git_repos</code><a class="headerlink" href="#find_git_repos" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_git_repos</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_git_repos</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
 </code></pre></div>
 <p>Recursively finds all git repository roots under <code>root</code>, pruning at <code>max_depth</code> directory levels to avoid scanning deeply nested <code>node_modules</code> or similar trees.</p>
 <p><strong>Parameters</strong></p>
@@ -1801,7 +1988,7 @@
 <p><strong>Returns</strong> Sorted <code>list[Path]</code> of repository root directories.</p>
 <hr />
 <h3 id="hook_is_ours"><code>hook_is_ours</code><a class="headerlink" href="#hook_is_ours" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">hook_is_ours</span><span class="p">(</span><span class="n">hook_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">hook_is_ours</span><span class="p">(</span><span class="n">hook_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
 </code></pre></div>
 <p>Returns <code>True</code> if the file at <code>hook_path</code> exists and contains the string <code>"doc-assistant"</code>, indicating it was installed by this tool (rather than another hook manager).</p>
 <p><strong>Parameters</strong></p>
@@ -1823,13 +2010,13 @@
 </table>
 <hr />
 <h3 id="install_hook-scanner"><code>install_hook</code> <em>(scanner)</em><a class="headerlink" href="#install_hook-scanner" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">install_hook</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">install_hook</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
 </code></pre></div>
 <p>Installs the pre-push hook into <code>repo</code> by invoking <code>install_hook.py</code> as a subprocess.</p>
 <p><strong>Returns</strong> <code>True</code> if the subprocess exited with code 0.</p>
 <hr />
 <h3 id="generate_docs"><code>generate_docs</code><a class="headerlink" href="#generate_docs" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate_docs</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate_docs</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Runs all three doc tasks (<code>docs</code>, <code>guide</code>, <code>changelog</code>) followed by <code>build_docs.py</code> for the given repo, appending all output to <code>repo/.doc-assistant.log</code>.</p>
 <p><strong>Parameters</strong></p>
@@ -1851,57 +2038,111 @@
 </table>
 <hr />
 <h3 id="main-scan_and_install"><code>main</code> <em>(scan_and_install)</em><a class="headerlink" href="#main-scan_and_install" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>CLI entrypoint. Accepts <code>--root</code> and <code>--generate-docs</code> flags. Prints a summary table of hook installation status.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>python<span class="w"> </span>scan_and_install.py<span class="w"> </span>--root<span class="w"> </span>C:/Users/matju/Projects<span class="w"> </span>--generate-docs
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>python<span class="w"> </span>scan_and_install.py<span class="w"> </span>--root<span class="w"> </span>C:/Users/matju/Projects<span class="w"> </span>--generate-docs
 </code></pre></div>
 <hr />
 <h2 id="setup_globalpy"><code>setup_global.py</code><a class="headerlink" href="#setup_globalpy" title="Permanent link">&para;</a></h2>
 <p>One-time global setup that makes doc-assistant fully automatic.</p>
+<h3 id="global_hook"><code>GLOBAL_HOOK</code><a class="headerlink" href="#global_hook" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">GLOBAL_HOOK</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>Bash script template written to <code>~/.git-hooks/pre-push</code> (the <code>core.hooksPath</code> location). This hook fires for <strong>every</strong> git repository on the machine. It includes an additional Projects-root filter — it checks that <code>PROJECT_DIR</code> starts with <code>~/Projects</code> and silently exits <code>0</code> for any repo outside that root, preventing doc generation on system or vendor repositories.</p>
+<p>Contains two placeholders:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Filled with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{doc_assistant_dir}</code></td>
+<td>POSIX path to the doc-assistant installation</td>
+</tr>
+<tr>
+<td><code>{projects_root}</code></td>
+<td>POSIX path to <code>~/Projects</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="template_hook"><code>TEMPLATE_HOOK</code><a class="headerlink" href="#template_hook" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">TEMPLATE_HOOK</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>Bash script template written to <code>~/.git-templates/hooks/pre-push</code> (the <code>init.templateDir</code> location). Belt-and-suspenders fallback for repos created with <code>git init</code>. Identical to <code>GLOBAL_HOOK</code> except it omits the Projects-root filter.</p>
+<p>Contains one placeholder: <code>{doc_assistant_dir}</code>.</p>
+<hr />
+<h3 id="startup_vbs"><code>STARTUP_VBS</code><a class="headerlink" href="#startup_vbs" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">STARTUP_VBS</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+<p>VBScript string placed in the Windows Startup folder as <code>doc-assistant-scanner.vbs</code>. On every Windows login the script silently invokes <code>scan_and_install.py</code> via <code>WScript.Shell.Run</code> with window style <code>0</code> (hidden) so no console window appears.</p>
+<p>Contains two placeholders:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Filled with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{scanner}</code></td>
+<td>Windows path to <code>scan_and_install.py</code> (backslashes doubled for VBScript)</td>
+</tr>
+<tr>
+<td><code>{projects_root}</code></td>
+<td>Windows path to <code>~/Projects</code> (backslashes doubled)</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h3 id="to_bash_path-setup_global"><code>to_bash_path</code> <em>(setup_global)</em><a class="headerlink" href="#to_bash_path-setup_global" title="Permanent link">&para;</a></h3>
 <p>Same signature and behaviour as the one in <code>install_hook.py</code> — converts Windows paths to Git Bash POSIX paths.</p>
 <hr />
 <h3 id="write_hook"><code>write_hook</code><a class="headerlink" href="#write_hook" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">write_hook</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">write_hook</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Writes <code>content</code> to <code>path</code> (creating parent directories as needed), then sets the executable bit.</p>
 <hr />
 <h3 id="git_config"><code>git_config</code><a class="headerlink" href="#git_config" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">git_config</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">git_config</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Runs <code>git config --global &lt;key&gt; &lt;value&gt;</code>. Prints a warning (but does not abort) if the command fails.</p>
 <hr />
 <h3 id="step_global_hook"><code>step_global_hook</code><a class="headerlink" href="#step_global_hook" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_global_hook</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_global_hook</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
-<p>Writes <code>~/.git-hooks/pre-push</code> and sets <code>git config --global core.hooksPath ~/.git-hooks</code>. This makes the hook fire for <strong>every</strong> git repository on the machine, not just individually configured ones.</p>
+<p>Writes <code>~/.git-hooks/pre-push</code> using <code>GLOBAL_HOOK</code> and sets <code>git config --global core.hooksPath ~/.git-hooks</code>. This makes the hook fire for <strong>every</strong> git repository on the machine, not just individually configured ones.</p>
 <hr />
 <h3 id="step_template_dir"><code>step_template_dir</code><a class="headerlink" href="#step_template_dir" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_template_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_template_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
-<p>Writes <code>~/.git-templates/hooks/pre-push</code> and sets <code>git config --global init.templateDir ~/.git-templates</code>. Serves as a fallback for repositories created with <code>git init</code>.</p>
+<p>Writes <code>~/.git-templates/hooks/pre-push</code> using <code>TEMPLATE_HOOK</code> and sets <code>git config --global init.templateDir ~/.git-templates</code>. Serves as a fallback for repositories created with <code>git init</code>.</p>
 <hr />
 <h3 id="step_startup_scanner"><code>step_startup_scanner</code><a class="headerlink" href="#step_startup_scanner" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_startup_scanner</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_startup_scanner</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Writes a VBScript file to the Windows Startup folder (<code>%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\doc-assistant-scanner.vbs</code>). The script silently launches <code>scan_and_install.py</code> on every login to pick up any newly cloned repos that the hook may have missed.</p>
 <hr />
 <h3 id="step_scan_existing"><code>step_scan_existing</code><a class="headerlink" href="#step_scan_existing" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_scan_existing</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_scan_existing</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Invokes <code>scan_and_install.py --root ~/Projects --generate-docs</code> as a subprocess, streaming output to the terminal.</p>
 <hr />
 <h3 id="step_self_document"><code>step_self_document</code><a class="headerlink" href="#step_self_document" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_self_document</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_self_document</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
-<p>Generates documentation for the doc-assistant project itself and builds the HTML site, with output appended to <code>.doc-assistant.log</code>.</p>
+<p>Generates documentation for the doc-assistant project itself (runs all three tasks and then <code>build_docs.py</code>), with output appended to <code>.doc-assistant.log</code>.</p>
 <hr />
 <h3 id="main-setup_global"><code>main</code> <em>(setup_global)</em><a class="headerlink" href="#main-setup_global" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Runs the five setup steps in order: <code>step_global_hook</code> → <code>step_template_dir</code> → <code>step_startup_scanner</code> → <code>step_scan_existing</code> → <code>step_self_document</code>. Prints a completion summary listing what each push will produce.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>python<span class="w"> </span>setup_global.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>python<span class="w"> </span>setup_global.py
 </code></pre></div>
 
 

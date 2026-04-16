@@ -6,8 +6,10 @@
 
 - **Three generation tasks** — technical docs, user guides, and changelogs, each driven by a carefully crafted system prompt
 - **Git pre-push integration** — documentation updates automatically on every push; your push completes immediately while generation runs in the background
+- **Auto-commit & push** — after generation, the hook commits the new docs (`docs: auto-update YYYY-MM-DD`) and pushes them back, keeping the repo permanently in sync without manual commits
+- **Recursive-hook guard** — `DOC_ASSISTANT_RUNNING=1` prevents the auto-push from re-triggering the hook
 - **MkDocs-ready output** — produces a full `mkdocs.yml` and `docs/` tree that builds into a polished Material-themed HTML site
-- **Zero-friction global setup** — one `setup_global.py` run covers all current and future repos under your Projects folder
+- **Zero-friction global setup** — one `setup_global.py` run covers all current and future repos under your Projects folder via `git config --global core.hooksPath`
 - **Windows Startup scanner** — a background VBScript launcher ensures new repos are hooked silently on every login
 - **Batch bootstrap** — `scan_and_install.py --generate-docs` generates initial docs for every existing repo in one command
 
@@ -15,7 +17,7 @@
 
 | Requirement | Version |
 |---|---|
-| Python | 3.11 + |
+| Python | 3.11+ |
 | pip packages | `claude-agent-sdk`, `anyio`, `mkdocs`, `mkdocs-material`, `pymdown-extensions` |
 | Claude API key | Set as `ANTHROPIC_API_KEY` environment variable |
 | Git | Any recent version (Git Bash on Windows) |
@@ -32,12 +34,12 @@ cd doc-assistant
 pip install -r requirements.txt
 
 # 3. Set your Anthropic API key
-export ANTHROPIC_API_KEY="sk-ant-..."   # Linux/macOS
+export ANTHROPIC_API_KEY="sk-ant-..."   # Linux/macOS/Git Bash
 # $Env:ANTHROPIC_API_KEY="sk-ant-..."  # PowerShell
 
 # 4. Generate documentation for any project
-python main.py docs   /path/to/your/project
-python main.py guide  /path/to/your/project
+python main.py docs      /path/to/your/project
+python main.py guide     /path/to/your/project
 python main.py changelog /path/to/your/project
 
 # 5. Build the HTML site

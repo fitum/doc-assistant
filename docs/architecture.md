@@ -29,10 +29,12 @@ graph TD
         TOOLS --> FS["docs/\nmkdocs.yml\nCHANGELOG.md\nREADME.md"]
     end
 
-    subgraph "Build step"
+    subgraph "Build & publish"
         BUILD["build_docs.py"]
         FS --> BUILD
         BUILD --> SITE["site/\nindex.html"]
+        SITE --> COMMIT["git add + commit\n'docs: auto-update'"]
+        COMMIT --> PUSH["git push remote/branch\n(--no-verify)"]
     end
 ```
 
@@ -43,7 +45,7 @@ graph TD
 | **CLI entrypoint** | `main.py` | Parses arguments, loads the system prompt, calls `run_assistant()` |
 | **Agent runner** | `run_assistant()` in `main.py` | Configures `ClaudeAgentOptions`, streams SDK messages, prints progress |
 | **System prompts** | `prompts/docs.md`, `prompts/guides.md`, `prompts/changelog.md` | Instruct the Claude agent on what to produce and how to structure it |
-| **Hook installer** | `install_hook.py` | Writes a Bash `pre-push` hook into a specific repo's `.git/hooks/` |
+| **Hook installer** | `install_hook.py` | Writes a Bash `pre-push` hook into a specific repo's `.git/hooks/`; exposes `to_bash_path()` for Windows path conversion |
 | **Global setup** | `setup_global.py` | Configures `core.hooksPath`, `init.templateDir`, Windows Startup entry, and bootstraps existing repos |
 | **Repo scanner** | `scan_and_install.py` | Walks a directory tree, finds git repos, installs hooks, optionally generates docs |
 | **HTML builder** | `build_docs.py` | Ensures `mkdocs.yml` and asset files exist, then calls `mkdocs build` |
@@ -67,15 +69,19 @@ User
 ```
 git push
  └─ .git/hooks/pre-push  (or ~/.git-hooks/pre-push for global hook)
-      └─ (background subshell)
+      │   [exits 0 immediately — push is never blocked]
+      └─ (detached background subshell)
            ├─ python main.py docs      $PROJECT_DIR
            ├─ python main.py guide     $PROJECT_DIR
            ├─ python main.py changelog $PROJECT_DIR
-           └─ python build_docs.py     $PROJECT_DIR
+           ├─ python build_docs.py     $PROJECT_DIR
+           ├─ git add docs/ site/ CHANGELOG.md mkdocs.yml
+           ├─ git commit --no-verify -m "docs: auto-update YYYY-MM-DD"
+           └─ git push $REMOTE $BRANCH --no-verify
       └─ log → $PROJECT_DIR/.doc-assistant.log
 ```
 
-The hook exits `0` immediately so the push is never blocked.
+The hook exits `0` immediately so the push is never blocked. The `DOC_ASSISTANT_RUNNING=1` environment variable guards against the auto-push triggering the hook recursively — when the hook-initiated `git push` fires, the guard causes the hook to exit instantly.
 
 ### Global setup flow
 
@@ -88,13 +94,28 @@ python setup_global.py
       └─ rglob(".git") → install hooks → optional doc generation
 ```
 
+## Hook variants
+
+doc-assistant installs three different hook scripts depending on the installation path:
+
+| Hook | Location | Written by | Scope |
+|---|---|---|---|
+| `HOOK_TEMPLATE` | `<repo>/.git/hooks/pre-push` | `install_hook.py` | Single repository |
+| `GLOBAL_HOOK` | `~/.git-hooks/pre-push` | `setup_global.py` | All repos (via `core.hooksPath`); includes Projects-root filter |
+| `TEMPLATE_HOOK` | `~/.git-templates/hooks/pre-push` | `setup_global.py` | Repos created with `git init` (via `init.templateDir`) |
+
+All three scripts share the same structure: they export `DOC_ASSISTANT_RUNNING=1`, launch the generation pipeline in a detached background subshell, and exit `0` immediately.
+
 ## Key Technical Decisions
 
 | Decision | Rationale |
 |---|---|
-| **Background hook execution** | Wrapping the doc-generation pipeline in a detached subshell (`... & `) ensures `git push` always returns immediately regardless of how long generation takes. |
+| **Background hook execution** | Wrapping the doc-generation pipeline in a detached subshell (`... &`) ensures `git push` always returns immediately regardless of how long generation takes. |
+| **Auto-commit and auto-push** | After building the HTML site, the hook runs `git add docs/ site/ CHANGELOG.md mkdocs.yml`, commits with the message `docs: auto-update YYYY-MM-DD`, and pushes back to the same remote/branch — keeping documentation permanently in the repo without manual commits. |
+| **`DOC_ASSISTANT_RUNNING` guard** | The hook exports `DOC_ASSISTANT_RUNNING=1` before running; if the hook fires again (triggered by the auto-push), it exits `0` immediately, preventing infinite recursion. |
 | **Per-task system prompts** | Keeping docs, guides, and changelog prompts in separate files makes each task independently tuneable without touching code. |
 | **`permission_mode="acceptEdits"`** | The SDK is allowed to write files without interactive confirmation — required for non-interactive hook execution. |
 | **`max_turns=60`** | Generous turn budget for large projects; can be raised in `TASK_CONFIG` if a project has many modules. |
 | **Windows path conversion** | `to_bash_path()` converts `C:\Users\...` to `/c/Users/...` so Git Bash hook scripts receive valid POSIX paths on Windows. |
 | **VBScript startup launcher** | A `.vbs` file in the Windows Startup folder runs the scanner without showing a console window — equivalent to a cron job for Windows. |
+| **Projects-root filter in global hook** | The global hook (`GLOBAL_HOOK`) checks that `PROJECT_DIR` is under `~/Projects` before running, preventing accidental generation on system or vendor repositories. |

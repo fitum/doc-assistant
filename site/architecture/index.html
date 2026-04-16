@@ -526,6 +526,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hook-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hook variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#key-technical-decisions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -877,6 +888,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hook-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hook variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#key-technical-decisions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -966,7 +988,7 @@
 <tr>
 <td><strong>Hook installer</strong></td>
 <td><code>install_hook.py</code></td>
-<td>Writes a Bash <code>pre-push</code> hook into a specific repo's <code>.git/hooks/</code></td>
+<td>Writes a Bash <code>pre-push</code> hook into a specific repo's <code>.git/hooks/</code>; exposes <code>to_bash_path()</code> for Windows path conversion</td>
 </tr>
 <tr>
 <td><strong>Global setup</strong></td>
@@ -1018,6 +1040,39 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a> └─ python scan_and_install.py --root ~/Projects --generate-docs
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>      └─ rglob(&quot;.git&quot;) → install hooks → optional doc generation
 </code></pre></div>
+<h2 id="hook-variants">Hook variants<a class="headerlink" href="#hook-variants" title="Permanent link">&para;</a></h2>
+<p>doc-assistant installs three different hook scripts depending on the installation path:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Location</th>
+<th>Written by</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOOK_TEMPLATE</code></td>
+<td><code>&lt;repo&gt;/.git/hooks/pre-push</code></td>
+<td><code>install_hook.py</code></td>
+<td>Single repository</td>
+</tr>
+<tr>
+<td><code>GLOBAL_HOOK</code></td>
+<td><code>~/.git-hooks/pre-push</code></td>
+<td><code>setup_global.py</code></td>
+<td>All repos (via <code>core.hooksPath</code>); includes Projects-root filter</td>
+</tr>
+<tr>
+<td><code>TEMPLATE_HOOK</code></td>
+<td><code>~/.git-templates/hooks/pre-push</code></td>
+<td><code>setup_global.py</code></td>
+<td>Repos created with <code>git init</code> (via <code>init.templateDir</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>All three scripts share the same structure: they export <code>DOC_ASSISTANT_RUNNING=1</code>, launch the generation pipeline in a detached background subshell, and exit <code>0</code> immediately.</p>
 <h2 id="key-technical-decisions">Key Technical Decisions<a class="headerlink" href="#key-technical-decisions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1058,6 +1113,10 @@
 <tr>
 <td><strong>VBScript startup launcher</strong></td>
 <td>A <code>.vbs</code> file in the Windows Startup folder runs the scanner without showing a console window — equivalent to a cron job for Windows.</td>
+</tr>
+<tr>
+<td><strong>Projects-root filter in global hook</strong></td>
+<td>The global hook (<code>GLOBAL_HOOK</code>) checks that <code>PROJECT_DIR</code> is under <code>~/Projects</code> before running, preventing accidental generation on system or vendor repositories.</td>
 </tr>
 </tbody>
 </table>

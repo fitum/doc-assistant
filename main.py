@@ -6,10 +6,11 @@ import io
 import sys
 from pathlib import Path
 
-# Force UTF-8 output on Windows (prevents cp1250 UnicodeEncodeError)
-if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+# Force UTF-8 output on Windows (prevents cp1250 UnicodeEncodeError).
+# Must also handle encoding=None, which occurs when stdout is redirected to a file.
+if not sys.stdout.encoding or sys.stdout.encoding.lower() != "utf-8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-if sys.stderr.encoding and sys.stderr.encoding.lower() != "utf-8":
+if not sys.stderr.encoding or sys.stderr.encoding.lower() != "utf-8":
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 import anyio

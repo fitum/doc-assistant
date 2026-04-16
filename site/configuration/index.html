@@ -585,6 +585,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#global-setup-configuration-setup_globalpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Setup Configuration (setup_global.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -931,6 +942,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#global-setup-configuration-setup_globalpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Setup Configuration (setup_global.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -964,6 +986,16 @@
 <td><code>ANTHROPIC_API_KEY</code></td>
 <td><strong>Yes</strong></td>
 <td>API key for the Anthropic Claude API. Passed through to the Claude Agent SDK automatically.</td>
+</tr>
+<tr>
+<td><code>DOC_ASSISTANT_RUNNING</code></td>
+<td>Internal</td>
+<td>Set to <code>1</code> by the hook before any generation begins. Prevents recursive hook calls when the auto-push fires. Never set manually.</td>
+</tr>
+<tr>
+<td><code>PYTHONIOENCODING</code></td>
+<td>Internal</td>
+<td>Set to <code>utf-8</code> by the hook. Prevents <code>UnicodeEncodeError</code> on Windows terminals using code pages other than UTF-8.</td>
 </tr>
 </tbody>
 </table>
@@ -1240,6 +1272,30 @@ If <code>docs/assets/extra.css</code> does not exist, it is created with screens
 <a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a><span class="nt">extra_javascript</span><span class="p">:</span>
 <a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://unpkg.com/mermaid@10/dist/mermaid.min.js</span>
 </code></pre></div>
+<h2 id="global-setup-configuration-setup_globalpy">Global Setup Configuration (<code>setup_global.py</code>)<a class="headerlink" href="#global-setup-configuration-setup_globalpy" title="Permanent link">&para;</a></h2>
+<p><code>setup_global.py</code> writes two hook variants and one global git config change. No CLI flags are available — it always performs all five steps.</p>
+<table>
+<thead>
+<tr>
+<th>git config key</th>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core.hooksPath</code></td>
+<td><code>~/.git-hooks</code></td>
+<td>All git operations (push, commit) in any repo use this hook directory</td>
+</tr>
+<tr>
+<td><code>init.templateDir</code></td>
+<td><code>~/.git-templates</code></td>
+<td>All repos created with <code>git init</code> copy hooks from this template</td>
+</tr>
+</tbody>
+</table>
+<p>The Projects-root filter in <code>~/.git-hooks/pre-push</code> restricts generation to repos located under <code>~/Projects</code>. Repos outside that path are silently skipped.</p>
 
 
 

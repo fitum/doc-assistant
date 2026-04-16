@@ -116,6 +116,35 @@ If these files do not exist, `build_docs.py` creates them so MkDocs can always b
 
 ---
 
+## Auto-commit and auto-push
+
+When triggered by the git hook, doc-assistant does more than just generate files — it also commits the result and pushes it back to the remote automatically. After the HTML build succeeds, the hook runs:
+
+```bash
+git add docs/ site/ CHANGELOG.md mkdocs.yml
+git commit --no-verify -m "docs: auto-update YYYY-MM-DD"
+git push <remote> <branch> --no-verify
+```
+
+This keeps documentation permanently in the repository without any manual `git add` / `git commit` steps. The final lines in `.doc-assistant.log` will confirm:
+
+```
+[doc-assistant] Docs committed and pushed to origin/main
+```
+
+Or, if nothing changed since last time:
+
+```
+[doc-assistant] No doc changes to commit.
+```
+
+**Recursive-push guard** — the hook exports `DOC_ASSISTANT_RUNNING=1` before doing anything. When the auto-push fires a new `pre-push` event, the hook detects this variable and exits `0` immediately, preventing an infinite loop.
+
+!!! warning "Force-push and protected branches"
+    The auto-push uses `--no-verify` but not `--force`. If your branch has push protection rules (e.g., requires a PR), the auto-commit push will fail silently. Check `.doc-assistant.log` for the error. In that case, remove the auto-push lines from the hook script and commit the docs manually after generation.
+
+---
+
 ## Monitoring background runs
 
 When the git hook triggers a push, all tasks run in the background. Follow progress in real time:
@@ -128,6 +157,7 @@ The log file captures stdout and stderr from every task. A complete run ends wit
 
 ```
 [build_docs] Done. Open: file:///C:/Users/you/Projects/MyApp/site/index.html
+[doc-assistant] Docs committed and pushed to origin/main
 ```
 
 ---

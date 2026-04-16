@@ -16,6 +16,9 @@ HOOK_TEMPLATE = """\
 [ -n "$DOC_ASSISTANT_RUNNING" ] && exit 0
 export DOC_ASSISTANT_RUNNING=1
 
+# Force UTF-8 so Python doesn't crash on Windows cp1250 terminals or file-redirected output
+export PYTHONIOENCODING=utf-8
+
 PROJECT_DIR=$(git rev-parse --show-toplevel)
 DOC_ASSISTANT_DIR="{doc_assistant_dir}"
 LOG_FILE="$PROJECT_DIR/.doc-assistant.log"

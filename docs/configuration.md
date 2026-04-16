@@ -7,6 +7,8 @@ doc-assistant has no configuration file of its own — all behaviour is controll
 | Variable | Required | Description |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | **Yes** | API key for the Anthropic Claude API. Passed through to the Claude Agent SDK automatically. |
+| `DOC_ASSISTANT_RUNNING` | Internal | Set to `1` by the hook before any generation begins. Prevents recursive hook calls when the auto-push fires. Never set manually. |
+| `PYTHONIOENCODING` | Internal | Set to `utf-8` by the hook. Prevents `UnicodeEncodeError` on Windows terminals using code pages other than UTF-8. |
 
 ```bash
 # Linux / macOS
@@ -172,3 +174,14 @@ extra_css:
 extra_javascript:
   - https://unpkg.com/mermaid@10/dist/mermaid.min.js
 ```
+
+## Global Setup Configuration (`setup_global.py`)
+
+`setup_global.py` writes two hook variants and one global git config change. No CLI flags are available — it always performs all five steps.
+
+| git config key | Value | Effect |
+|---|---|---|
+| `core.hooksPath` | `~/.git-hooks` | All git operations (push, commit) in any repo use this hook directory |
+| `init.templateDir` | `~/.git-templates` | All repos created with `git init` copy hooks from this template |
+
+The Projects-root filter in `~/.git-hooks/pre-push` restricts generation to repos located under `~/Projects`. Repos outside that path are silently skipped.

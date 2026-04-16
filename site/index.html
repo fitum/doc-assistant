@@ -811,7 +811,7 @@
 <li><strong>Auto-commit &amp; push</strong> — after generation, the hook commits the new docs (<code>docs: auto-update YYYY-MM-DD</code>) and pushes them back, keeping the repo permanently in sync without manual commits</li>
 <li><strong>Recursive-hook guard</strong> — <code>DOC_ASSISTANT_RUNNING=1</code> prevents the auto-push from re-triggering the hook</li>
 <li><strong>MkDocs-ready output</strong> — produces a full <code>mkdocs.yml</code> and <code>docs/</code> tree that builds into a polished Material-themed HTML site</li>
-<li><strong>Zero-friction global setup</strong> — one <code>setup_global.py</code> run covers all current and future repos under your Projects folder</li>
+<li><strong>Zero-friction global setup</strong> — one <code>setup_global.py</code> run covers all current and future repos under your Projects folder via <code>git config --global core.hooksPath</code></li>
 <li><strong>Windows Startup scanner</strong> — a background VBScript launcher ensures new repos are hooked silently on every login</li>
 <li><strong>Batch bootstrap</strong> — <code>scan_and_install.py --generate-docs</code> generates initial docs for every existing repo in one command</li>
 </ul>
@@ -826,7 +826,7 @@
 <tbody>
 <tr>
 <td>Python</td>
-<td>3.11 +</td>
+<td>3.11+</td>
 </tr>
 <tr>
 <td>pip packages</td>
@@ -855,12 +855,12 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># 3. Set your Anthropic API key</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">&quot;sk-ant-...&quot;</span><span class="w">   </span><span class="c1"># Linux/macOS</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">&quot;sk-ant-...&quot;</span><span class="w">   </span><span class="c1"># Linux/macOS/Git Bash</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># $Env:ANTHROPIC_API_KEY=&quot;sk-ant-...&quot;  # PowerShell</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># 4. Generate documentation for any project</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w">   </span>/path/to/your/project
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>python<span class="w"> </span>main.py<span class="w"> </span>guide<span class="w">  </span>/path/to/your/project
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>python<span class="w"> </span>main.py<span class="w"> </span>docs<span class="w">      </span>/path/to/your/project
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>python<span class="w"> </span>main.py<span class="w"> </span>guide<span class="w">     </span>/path/to/your/project
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>python<span class="w"> </span>main.py<span class="w"> </span>changelog<span class="w"> </span>/path/to/your/project
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># 5. Build the HTML site</span>

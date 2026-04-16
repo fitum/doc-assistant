@@ -269,6 +269,34 @@ ls /path/to/project/.git    # must exist
 
 ---
 
+## Auto-commit push failures
+
+### `[doc-assistant] Docs committed and pushed` never appears in the log
+
+**Cause 1:** The auto-push was rejected by a branch protection rule (common on `main` / `master` in GitHub/GitLab with PR-required policies).
+
+**Fix:** Edit the installed hook at `.git/hooks/pre-push` and remove the auto-push lines (keep the `git add` and `git commit` lines if you still want auto-commits):
+
+```bash
+# Remove or comment out this line:
+git push "$REMOTE" "$BRANCH" --no-verify >> "$LOG_FILE" 2>&1 && \
+```
+
+**Cause 2:** There were no doc changes, so git skipped the commit.
+
+**Check:** Look for `[doc-assistant] No doc changes to commit.` in the log — this is normal behaviour, not an error.
+
+**Cause 3:** The auto-push triggered the hook again infinitely (shouldn't happen, but possible if `DOC_ASSISTANT_RUNNING` was not exported).
+
+**Fix:** Re-install the hook to get the latest template which includes the guard:
+
+```bash
+python install_hook.py /path/to/project --uninstall
+python install_hook.py /path/to/project
+```
+
+---
+
 ## Still stuck?
 
 1. Check `.doc-assistant.log` — it captures the full output of every background run.

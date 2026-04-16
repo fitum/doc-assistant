@@ -40,6 +40,9 @@ GLOBAL_HOOK = """\
 [ -n "$DOC_ASSISTANT_RUNNING" ] && exit 0
 export DOC_ASSISTANT_RUNNING=1
 
+# Force UTF-8 so Python doesn't crash on Windows cp1250 terminals or file-redirected output
+export PYTHONIOENCODING=utf-8
+
 PROJECT_DIR=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 DOC_ASSISTANT_DIR="{doc_assistant_dir}"
 PROJECTS_ROOT="{projects_root}"
@@ -148,12 +151,14 @@ WshShell.Run "python ""{scanner}"" --root ""{projects_root}""", 0, False
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
 def write_hook(path: Path, content: str) -> None:
+    """Write a bash hook script to path and make it executable."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8", newline="\n")
     path.chmod(path.stat().st_mode | 0o111)
 
 
 def git_config(key: str, value: str) -> None:
+    """Set a global git config key, printing a warning on failure."""
     result = subprocess.run(
         ["git", "config", "--global", key, value],
         capture_output=True, text=True, check=False,
@@ -224,7 +229,7 @@ def step_scan_existing() -> None:
             "--root", str(Path.home() / "Projects"),
             "--generate-docs",
         ],
-        # stream output directly to terminal
+        check=False,
     )
     if result.returncode != 0:
         print("   Warning: scanner exited with errors (check output above).")
@@ -235,16 +240,20 @@ def step_self_document() -> None:
     print("5. Generating documentation for doc-assistant itself...")
     log = DOC_ASSISTANT_DIR / ".doc-assistant.log"
     for task in ("docs", "guide", "changelog"):
+        with open(log, "a", encoding="utf-8") as log_fh:
+            subprocess.run(
+                [sys.executable, str(DOC_ASSISTANT_DIR / "main.py"), task, str(DOC_ASSISTANT_DIR)],
+                stdout=log_fh,
+                stderr=subprocess.STDOUT,
+                check=False,
+            )
+    with open(log, "a", encoding="utf-8") as log_fh:
         subprocess.run(
-            [sys.executable, str(DOC_ASSISTANT_DIR / "main.py"), task, str(DOC_ASSISTANT_DIR)],
-            stdout=open(log, "a"),
+            [sys.executable, str(DOC_ASSISTANT_DIR / "build_docs.py"), str(DOC_ASSISTANT_DIR)],
+            stdout=log_fh,
             stderr=subprocess.STDOUT,
+            check=False,
         )
-    subprocess.run(
-        [sys.executable, str(DOC_ASSISTANT_DIR / "build_docs.py"), str(DOC_ASSISTANT_DIR)],
-        stdout=open(log, "a"),
-        stderr=subprocess.STDOUT,
-    )
     site = DOC_ASSISTANT_DIR / "site" / "index.html"
     print(f"   Doc-assistant docs: file:///{site.as_posix()}")
 
@@ -252,6 +261,7 @@ def step_self_document() -> None:
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def main() -> None:
+    """Run all setup steps to make doc-assistant fully automatic."""
     print("doc-assistant global setup\n" + "=" * 40)
 
     step_global_hook()
